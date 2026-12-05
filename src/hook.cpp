@@ -461,6 +461,7 @@ namespace AnimatedInteractions
         if (!a_enable)
         {
             TriggerStoredSimple(); 
+            AnimPlayer::RestoreFirstPerson(); 
         }
         is_activating.store(a_enable);
     }

@@ -19,7 +19,7 @@ namespace AnimatedInteractions
                 if (!Settings::GetSingleton()->GetForceThirdPerson()) return; 
                 auto playerControls = PlayerControls::GetSingleton(); 
                 auto* camera = PlayerCamera::GetSingleton(); 
-                if (!camera) 
+                if (!camera || !camera->IsInFirstPerson()) 
                 { 
                     return; 
                 }
@@ -27,6 +27,29 @@ namespace AnimatedInteractions
                 camera->ForceThirdPerson(); 
 
                 playerControls->data.povScriptMode = false; 
+                forcedThirdPerson.store(true); 
+            }
+
+            // Back to first person once the interaction's over, if it was what forced the player out of it
+            static void RestoreFirstPerson()
+            {
+                if (!forcedThirdPerson.exchange(false)) return; 
+                auto playerControls = PlayerControls::GetSingleton(); 
+                auto* camera = PlayerCamera::GetSingleton(); 
+                if (!camera || !camera->IsInThirdPerson()) 
+                { 
+                    return; 
+                }
+                playerControls->data.povScriptMode = true; 
+                camera->ForceFirstPerson(); 
+
+                playerControls->data.povScriptMode = false; 
+            }
+
+            // A load sets the camera itself, so a forced view from before it isn't put back
+            static void ForgetForcedThirdPerson()
+            {
+                forcedThirdPerson.store(false); 
             }
             static bool BehaviorPatchInstalled()
             {
@@ -127,6 +150,7 @@ namespace AnimatedInteractions
             
 
             static inline Lock animLock;
+            static inline std::atomic<bool> forcedThirdPerson{ false };
             static inline std::unordered_map<std::string, RE::TESIdleForm*> idleMap;
 
             
