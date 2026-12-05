@@ -154,6 +154,7 @@ namespace AnimatedInteractions
         static void Reset() 
         { 
             is_activating.store(false); 
+            AnimPlayer::RestoreFirstPerson(); 
         }
         static const bool GetActivationState() { return is_activating; }
         static void SetActivationState(bool a_enable);

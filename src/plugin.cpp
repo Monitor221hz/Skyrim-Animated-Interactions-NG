@@ -30,12 +30,14 @@ void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
 		// AnimPlayer::GetIdleRecords();
 		Settings::GetSingleton()->LoadSettings();
 		ConfigManager::LoadAllConfigs();
+		AnimatedInteractions::AnimPlayer::ForgetForcedThirdPerson(); 
 		AnimatedInteractions::PlayerActivateHook::Reset(); 
         break;
 	case SKSE::MessagingInterface::kNewGame:
 		TakeHandler::Load(); 
 		// AnimPlayer::GetIdleRecords();
 		Settings::GetSingleton()->LoadSettings();
+		AnimatedInteractions::AnimPlayer::ForgetForcedThirdPerson(); 
 		AnimatedInteractions::PlayerActivateHook::Reset(); 
 		break;
 	}
